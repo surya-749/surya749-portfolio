@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.03) 50%,
+      rgba(0, 0, 0, 0.03)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .newspaper-texture {
+    background-color: #eaddcf;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E"),
+      radial-gradient(circle at center, transparent 0%, rgba(139, 115, 85, 0.15) 100%);
+    color: #1a1a1a;
+    box-shadow: 
+      inset 0 0 50px rgba(139, 115, 85, 0.2),
+      0 20px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+  }
+
+  .newspaper-texture::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid #d1c4b7;
+    pointer-events: none;
+    filter: url(#rough-edge);
+  }
+
+  .ink-bleed {
+    text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+
+  .newspaper-border-heavy {
+    border: 4px solid #1a1a1a;
+  }
+
+  .newspaper-border-light {
+    border: 1px solid #1a1a1a;
+  }
+
+  .newspaper-border-y {
+    border-top: 5px solid #1a1a1a;
+    border-bottom: 2px solid #1a1a1a;
+  }
+
+  .vintage-photo-filter {
+    filter: grayscale(100%) contrast(160%) sepia(30%) brightness(85%);
+    mix-blend-mode: multiply;
+  }
+
+  .newspaper-text {
+    font-family: 'Old Standard TT', serif;
+  }
+
+  .font-domine {
+    font-family: 'Domine', serif;
+  }
+
+  .font-jetbrains {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-space {
+    font-family: 'Space Mono', monospace;
+  }
+
+  .font-vintage {
+    font-family: 'Old Standard TT', serif;
+  }
+
+  .font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .font-anton {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+}
+
+@layer base {
+  :root {
+    --background: #000000;
+    --foreground: #e5e2e1;
+  }
+}
+
+@media (pointer: fine) {
+  body, html, a, button, input, select, textarea {
+    cursor: none !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
